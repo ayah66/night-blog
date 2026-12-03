@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حياكِ معنا | المدونة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">انضمي لنا</h1>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="login.html">تسجيل الدخول</a>
+        <a href="games.html">الالعاب</a>
+        <a href="games_friends.html">العاب مع اصدقاء</a>
+        <a href="movies.html">الافلام</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" style="max-width: 460px; margin: 30px auto;">
+      <h2>يا هلا بالزين</h2>
+      <p>عبي بياناتك الخفيفة عشان نعرف اسمك وعمرك وتصيرين من شلتنا الحلوة هنا.</p>
+
+      <form id="signupForm">
+        <div style="margin-bottom: 14px;">
+          <label for="userName" style="display: block; margin-bottom: 6px;">وش اسمك يا حلوة؟</label>
+          <input type="text" id="userName" name="userName" placeholder="اكتبي اسمك هنا" required style="width: 100%; padding: 10px; border-radius: 8px;">
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="userAge" style="display: block; margin-bottom: 6px;">وكم عمرك؟</label>
+          <input type="number" id="userAge" name="userAge" min="10" max="100" placeholder="مثلا 20" required style="width: 100%; padding: 10px; border-radius: 8px;">
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="userEmail" style="display: block; margin-bottom: 6px;">ايميلك</label>
+          <input type="email" id="userEmail" name="userEmail" placeholder="name@email.com" required style="width: 100%; padding: 10px; border-radius: 8px;">
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <label for="userPassword" style="display: block; margin-bottom: 6px;">كلمة سر</label>
+          <input type="password" id="userPassword" name="userPassword" placeholder="حطي كلمة سر حلوة" required style="width: 100%; padding: 10px; border-radius: 8px;">
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 12px; border-radius: 8px; cursor: pointer;">
+          يلا نسجل
+        </button>
+      </form>
+
+      <p id="welcomeMsg" style="margin-top: 16px; font-weight: bold;"></p>
+
+      <p style="margin-top: 14px;">
+        قد عندكِ حساب؟ <a href="login.html">ادخلي من هنا</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("signupForm");
+    const welcomeMsg = document.getElementById("welcomeMsg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("userName").value.trim();
+      const age = document.getElementById("userAge").value.trim();
+      welcomeMsg.textContent = `يا عمري يا ${name} (${age} سنة)، نورتي المدونة وصرتي معنا!`;
+    });
+  </script>
+</body>
+</html>
